@@ -44,7 +44,7 @@ sudo bash onlyoffice-mini-toolbar.sh remove
 
 ## After an ONLYOFFICE update
 
-An update removes the toolbar. Run the install command again. A newer ONLYOFFICE version may also break it.
+An update removes the toolbar. Run the install command again. A newer ONLYOFFICE version may likely break it.
 
 ## What the script changes
 
@@ -61,10 +61,6 @@ The script itself downloads nothing. Please read it before running it, as you sh
 - Document editor only (not spreadsheets, presentations or PDFs)
 - Appears after selecting with the mouse, not the keyboard
 - The toolbar's labels are in English
-
-## Problems
-
-Open an issue and include your ONLYOFFICE version (`flatpak info org.onlyoffice.desktopeditors`), your Linux distribution, and what happened.
 
 ## Credits and license
 
