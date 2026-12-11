@@ -61,7 +61,6 @@ The script itself downloads nothing. Please read it before running it, as you sh
 - Document editor only (not spreadsheets, presentations or PDFs)
 - Appears after selecting with the mouse, not the keyboard
 - The toolbar's labels are in English
-- Does not follow the theme of the app. Fixed in light mode.
 
 ## Credits and license
 
