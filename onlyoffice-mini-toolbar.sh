@@ -49,10 +49,10 @@ cat > "$DIR/mini-toolbar.js" <<'JS'
     return e;
   }
   function svg(body, w) {
-    return '<svg width="' + (w || 20) + '" height="20" viewBox="0 0 ' + (w || 20) + ' 20" fill="none" stroke="#333" stroke-width="1.3">' + body + '</svg>';
+    return '<svg width="' + (w || 20) + '" height="20" viewBox="0 0 ' + (w || 20) + ' 20" fill="none" stroke="currentColor" stroke-width="1.3">' + body + '</svg>';
   }
   function button(parent, html, title, css, onClick) {
-    var b = el('button', 'border:0;background:transparent;color:#222;min-width:28px;height:28px;padding:0 3px;cursor:pointer;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:15px sans-serif;' + css, parent);
+    var b = el('button', 'border:0;color:var(--text-normal,#222);min-width:28px;height:28px;padding:0 3px;cursor:pointer;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:15px sans-serif;' + css, parent);
     b.innerHTML = html; b.title = title;
     b.addEventListener('mousedown', function (e) { e.preventDefault(); });
     b.addEventListener('click', function () { onClick(b); });
@@ -64,7 +64,7 @@ cat > "$DIR/mini-toolbar.js" <<'JS'
       var again = menu && menu.owner === b;
       closeMenu();
       if (again) return;
-      menu = el('div', 'position:absolute;top:100%;margin-top:3px;background:#fff;border:1px solid #bbb;border-radius:6px;box-shadow:0 3px 12px rgba(0,0,0,.25);padding:4px;display:grid;grid-template-columns:repeat(4,34px);gap:3px', bar);
+      menu = el('div', 'position:absolute;top:100%;margin-top:3px;background:var(--background-toolbar,#fff);color:var(--text-normal,#222);border:1px solid var(--border-toolbar,#bbb);border-radius:6px;box-shadow:0 3px 12px rgba(0,0,0,.25);padding:4px;display:grid;grid-template-columns:repeat(4,34px);gap:3px', bar);
       menu.owner = b;
       menu.style.left = Math.max(0, Math.min(b.offsetLeft - 60, bar.offsetWidth - 160)) + 'px';
       items.forEach(function (it) {
@@ -74,7 +74,7 @@ cat > "$DIR/mini-toolbar.js" <<'JS'
   }
 
   function select(parent, title, width, onPick) {
-    var s = el('select', 'height:30px;color:#222;background:#fff;border:1px solid #bbb;border-radius:5px;margin-right:3px;width:' + width + 'px', parent);
+    var s = el('select', 'height:30px;color:var(--text-normal,#222);background:var(--background-normal,#fff);border:1px solid var(--border-regular-control,#bbb);border-radius:5px;margin-right:3px;width:' + width + 'px', parent);
     s.title = title;
     s.addEventListener('change', function () { var v = s.value; run(function () { onPick(v); }); });
     return s;
@@ -107,7 +107,7 @@ cat > "$DIR/mini-toolbar.js" <<'JS'
   function paint() {
     if (!bar || bar.style.display === 'none') return;
     bar.querySelectorAll('[data-key]').forEach(function (b) {
-      b.style.background = state[b.getAttribute('data-key')] ? '#cde0ff' : 'transparent';
+      b.style.background = state[b.getAttribute('data-key')] ? 'var(--highlight-button-pressed,#cde0ff)' : '';
     });
     fill(fontSel, fonts, state.font || '');
     fill(sizeSel, SIZES, state.size || '');
@@ -115,8 +115,8 @@ cat > "$DIR/mini-toolbar.js" <<'JS'
   function stripe(c) { return '<span style="display:block;width:20px;height:4px;background:#' + c + '"></span>'; }
   function swatch(c) { return '<span style="display:block;width:20px;height:20px;border:1px solid #999;background:#' + c + '"></span>'; }
   function lines(marks) { return svg(marks + '<path d="M8 4h11M8 10h11M8 16h11"/>'); }
-  function dots() { return '<g fill="#1565c0" stroke="none"><rect x="1" y="2.5" width="3" height="3"/><rect x="1" y="8.5" width="3" height="3"/><rect x="1" y="14.5" width="3" height="3"/></g>'; }
-  function nums() { return '<g fill="#1565c0" stroke="none" font-size="6" font-family="sans-serif" font-weight="bold"><text x="1" y="6">1</text><text x="1" y="12">2</text><text x="1" y="18">3</text></g>'; }
+  function dots() { return '<g fill="#4c9be8" stroke="none"><rect x="1" y="2.5" width="3" height="3"/><rect x="1" y="8.5" width="3" height="3"/><rect x="1" y="14.5" width="3" height="3"/></g>'; }
+  function nums() { return '<g fill="#4c9be8" stroke="none" font-size="6" font-family="sans-serif" font-weight="bold"><text x="1" y="6">1</text><text x="1" y="12">2</text><text x="1" y="18">3</text></g>'; }
 
   function highlight(c) {
     if (!c) api.SetMarkerFormat(true, false);
@@ -143,16 +143,17 @@ cat > "$DIR/mini-toolbar.js" <<'JS'
   var REMOVE = ['None', 'Remove list', 'font-size:10px;', function () { api.put_ListTypeCustom({ Type: 'remove' }); }];
 
   function build() {
-    bar = el('div', 'position:fixed;display:none;z-index:900;background:#fff;border:1px solid #bbb;border-radius:8px;box-shadow:0 3px 12px rgba(0,0,0,.25);padding:6px;zoom:0.8;flex-direction:column;gap:5px;font:13px sans-serif', document.body);
+    bar = el('div', 'position:fixed;display:none;z-index:900;background:var(--background-toolbar,#fff);color:var(--text-normal,#222);border:1px solid var(--border-toolbar,#bbb);border-radius:8px;box-shadow:0 3px 12px rgba(0,0,0,.25);padding:6px;zoom:0.8;flex-direction:column;gap:5px;font:13px sans-serif', document.body);
     bar.id = 'mini-toolbar';
+    el('style', '', document.head).textContent = '#mini-toolbar button{background:transparent}#mini-toolbar button:hover{background:var(--highlight-button-hover,#e0e0e0)}';
     ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'wheel'].forEach(function (n) {
       bar.addEventListener(n, function (e) { e.stopPropagation(); });
     });
     var top = row();
     fontSel = select(top, 'Font', 170, function (v) { api.put_TextPrFontName(v); state.font = v; });
     sizeSel = select(top, 'Font size', 64, function (v) { api.put_TextPrFontSize(Number(v)); state.size = v; });
-    button(top, 'A<sup style="color:#1565c0">▲</sup>', 'Increase font size', 'display:block;font-size:17px;', function () { run(function () { api.FontSizeIn(); }); });
-    button(top, 'A<sup style="color:#1565c0">▼</sup>', 'Decrease font size', 'display:block;', function () { run(function () { api.FontSizeOut(); }); });
+    button(top, 'A<sup style="color:#4c9be8">▲</sup>', 'Increase font size', 'display:block;font-size:17px;', function () { run(function () { api.FontSizeIn(); }); });
+    button(top, 'A<sup style="color:#4c9be8">▼</sup>', 'Decrease font size', 'display:block;', function () { run(function () { api.FontSizeOut(); }); });
     button(top, svg('<path d="M3 11l6 6 4-5-5-5z" fill="#e8a15a"/><path d="M10 9l5-6 3 2-5 6"/>'), 'Format painter', '', function () {
       run(function () { painting = !painting; api.SetPaintFormat(painting ? 1 : 0); });
     }).setAttribute('data-key', 'painter');
@@ -188,36 +189,61 @@ cat > "$DIR/mini-toolbar.js" <<'JS'
     api.asc_registerCallback('asc_onPaintFormatChanged', function (v) { painting = state.painter = !!v; paint(); });
     api.asc_registerCallback('asc_onInitEditorFonts', function (list) {
       var names = list.map(function (f) { return f.asc_getFontName(); }).sort();
-      if (names.length) { fonts = names; paint(); }
+      if (!names.length) return;
+      fonts = names;
+      // Prepare the toolbar and its font list now, so the first opening is instant.
+      setTimeout(function () { if (!bar) build(); fill(fontSel, fonts, state.font || ''); paint(); }, 1000);
     });
   }
 
+  var timer, down = null, lastClick = { t: 0, x: 0, y: 0 };
+  function cancel() { clearTimeout(timer); hide(); }
+  function dialogOpen() {
+    return Array.prototype.some.call(document.querySelectorAll('.asc-window.modal'), function (w) { return w.offsetWidth > 0; });
+  }
   function show(x, y) {
-    if (!api || !api.asc_GetSelectedText || !api.asc_GetSelectedText()) return hide();
+    if (!api || !api.asc_GetSelectedText || dialogOpen() || !api.asc_GetSelectedText()) return hide();
     if (!bar) build();
     bar.style.display = 'flex'; paint();
+    var view = document.getElementById('id_main_view').getBoundingClientRect();
     var box = bar.getBoundingClientRect(), w = box.width, h = box.height;
-    var left = Math.max(4, Math.min(x - w / 3, window.innerWidth - w - 4));
+    var left = Math.max(view.left + 4, Math.min(x - w / 3, view.right - w - 4));
     var topPos = y - h - 18;
-    if (topPos < 4) topPos = y + 22;
+    if (topPos < view.top + 4) topPos = y + 22;
     bar.style.left = left / 0.8 + 'px'; bar.style.top = topPos / 0.8 + 'px';
   }
 
   var wait = setInterval(function () { hook(); if (hooked) clearInterval(wait); }, 500);
 
   window.addEventListener('pointerdown', function (e) {
-    if (bar && !bar.contains(e.target)) hide();
-    hook();
+    if (bar && bar.contains(e.target)) return;
+    cancel(); hook();
+    // Only the page itself counts: not scrollbars, rulers, menus or panels.
+    var onPage = e.button === 0 && e.target.closest && e.target.closest('#id_main_view');
+    down = onPage ? { x: e.clientX, y: e.clientY } : null;
   }, true);
   window.addEventListener('pointerup', function (e) {
-    if (e.button !== 0 || (bar && bar.contains(e.target))) return;
-    if (!e.target.closest || !e.target.closest('#editor_sdk')) return;
-    var x = e.clientX, y = e.clientY;
-    setTimeout(function () { hook(); show(x, y); }, 120);
+    if (!down || e.button !== 0) return;
+    var x = e.clientX, y = e.clientY, now = Date.now();
+    var dragged = Math.abs(x - down.x) + Math.abs(y - down.y) > 4;
+    var again = now - lastClick.t < 500 && Math.abs(x - lastClick.x) + Math.abs(y - lastClick.y) < 6;
+    lastClick = { t: now, x: x, y: y };
+    down = null;
+    if (!dragged && !again && !e.shiftKey) return;
+    clearTimeout(timer);
+    // Open as soon as the editor has handled the click; check once more if it was not ready.
+    timer = setTimeout(function () {
+      hook(); show(x, y);
+      if (!bar || bar.style.display === 'none') timer = setTimeout(function () { show(x, y); }, 120);
+    }, 10);
   }, true);
-  window.addEventListener('keydown', hide, true);
-  window.addEventListener('wheel', function (e) { if (bar && !bar.contains(e.target)) hide(); }, true);
-  window.addEventListener('resize', hide);
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || !(bar && bar.contains(e.target))) cancel();
+  }, true);
+  window.addEventListener('wheel', function (e) { if (!(bar && bar.contains(e.target))) cancel(); }, { capture: true, passive: true });
+  window.addEventListener('contextmenu', cancel, true);
+  window.addEventListener('resize', cancel);
+  window.addEventListener('blur', function () { if (!(bar && bar.contains(document.activeElement))) cancel(); });
 })();
 JS
 chmod 644 "$DIR/mini-toolbar.js"
