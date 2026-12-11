@@ -4,6 +4,7 @@ A small floating toolbar that appears when you select text with the mouse, simil
 
 > This is an independent community add-on. It is not made or endorsed by ONLYOFFICE.
 ![The mini toolbar](screenshot.png)
+
 ## What it does
 
 - Font and font size, bigger and smaller text
