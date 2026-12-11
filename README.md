@@ -4,11 +4,11 @@ A small floating toolbar that appears when you select text with the mouse, simil
 
 > This is an independent community add-on. It is not made or endorsed by ONLYOFFICE.
 
-Appearance
+_Appearance_
 
 ![The mini toolbar](Screenshot_20261211_154708.png)
 
-Theming
+_Theming_
 
 ![Theme colors](themes.png)
 
@@ -24,7 +24,7 @@ Theming
 
 - Linux
 - ONLYOFFICE Desktop Editors installed as a **Flatpak** (`https://flathub.org/en/apps/org.onlyoffice.desktopeditors`)
-- Developed for version **10.0.0** on x86_64 (not tested on arm64 but theoretically it will work with different architecture)
+- Developed for version **10.0.0** on x86_64 (not tested on arm64 but theoretically it will work)
 
 ## Install
 
@@ -50,7 +50,7 @@ sudo bash onlyoffice-mini-toolbar.sh remove
 
 ## After an ONLYOFFICE update
 
-An update removes the toolbar. Run the install command again. A newer ONLYOFFICE version may likely break it.
+An update removes the toolbar. A newer ONLYOFFICE version may likely break it if reinstalled.
 
 ## What the script changes
 
