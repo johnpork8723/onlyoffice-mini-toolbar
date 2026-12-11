@@ -1,4 +1,4 @@
-# Mini toolbar for ONLYOFFICE Desktop Editors (unofficial)
+# Mini toolbar for ONLYOFFICE Desktop Editors for Linux (unofficial)
 
 A small floating toolbar that appears when you select text with the mouse, similar to the one in other word processors.
 
