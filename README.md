@@ -23,7 +23,7 @@ Theming
 ## Requirements
 
 - Linux
-- ONLYOFFICE Desktop Editors installed as a **Flatpak** (`https://flathub.org/it/apps/org.onlyoffice.desktopeditors`)
+- ONLYOFFICE Desktop Editors installed as a **Flatpak** (`https://flathub.org/en/apps/org.onlyoffice.desktopeditors`)
 - Developed for version **10.0.0** on x86_64 (not tested on arm64 but theoretically it will work with different architecture)
 
 ## Install
