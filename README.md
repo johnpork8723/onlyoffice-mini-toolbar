@@ -24,7 +24,7 @@ Theming
 
 - Linux
 - ONLYOFFICE Desktop Editors installed as a **Flatpak** (`org.onlyoffice.desktopeditors`)
-- Developed for version **10.0.0** on x86_64
+- Developed for version **10.0.0** on x86_64 (not tested but theoretically it will work just as well on arm64)
 
 ## Install
 
