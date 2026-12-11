@@ -4,7 +4,11 @@ A small floating toolbar that appears when you select text with the mouse, simil
 
 > This is an independent community add-on. It is not made or endorsed by ONLYOFFICE.
 
+Appearance
+
 ![The mini toolbar](Screenshot_20261211_154708.png)
+
+Theming
 
 ![Theme colors](themes.png)
 
