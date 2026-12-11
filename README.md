@@ -3,6 +3,7 @@
 A small floating toolbar that appears when you select text with the mouse, similar to the one in other word processors.
 
 > This is an independent community add-on. It is not made or endorsed by ONLYOFFICE.
+
 ![The mini toolbar](Screenshot_20261211_154708.png)
 
 ## What it does
